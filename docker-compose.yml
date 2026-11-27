@@ -31,6 +31,37 @@ services:
           memory: ${MINIO_MEM_LIMIT:-1g}
     restart: unless-stopped
 
+  jupyterlab:
+    build:
+      context: .
+      dockerfile: infra/jupyter/Dockerfile
+    image: openbricks-jupyterlab:0.1.0
+    container_name: openbricks-jupyterlab
+    profiles: ["core"]
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:?JUPYTER_TOKEN is required}
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      AWS_ENDPOINT_URL: http://minio:9000
+      S3_ENDPOINT_URL: http://minio:9000
+      MINIO_BUCKET: ${MINIO_BUCKET:-openbricks}
+    ports:
+      - "${JUPYTER_PORT:-8888}:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work/notebooks
+    networks:
+      - openbricks_net
+    deploy:
+      resources:
+        limits:
+          cpus: "${JUPYTER_CPU_LIMIT:-2.0}"
+          memory: ${JUPYTER_MEM_LIMIT:-4g}
+    restart: unless-stopped
+
 networks:
   openbricks_net:
     name: ${OPENBRICKS_NETWORK:-openbricks_net}

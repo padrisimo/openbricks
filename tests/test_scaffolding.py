@@ -9,11 +9,14 @@ def test_required_paths_exist() -> None:
     required = [
         REPO_ROOT / "AGENTS.md",
         REPO_ROOT / "docs" / "PARITY.md",
+        REPO_ROOT / "docs" / "features" / "001-jupyterlab-workspace.md",
         REPO_ROOT / "docs" / "features" / "002-minio-storage.md",
         REPO_ROOT / "docker-compose.yml",
         REPO_ROOT / "Makefile",
         REPO_ROOT / ".env.example",
         REPO_ROOT / ".gitignore",
+        REPO_ROOT / "infra" / "jupyter" / "Dockerfile",
+        REPO_ROOT / "infra" / "jupyter" / "requirements.txt",
     ]
     missing = [str(path.relative_to(REPO_ROOT)) for path in required if not path.exists()]
     assert not missing, f"Missing required paths: {missing}"
@@ -42,3 +45,22 @@ def test_compose_has_minio_and_limits() -> None:
     assert "profiles:" in content
     assert "core" in content
     assert "MINIO_DEFAULT_BUCKETS" in content
+
+
+def test_compose_has_jupyterlab_service() -> None:
+    content = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "jupyterlab:" in content
+    assert "JUPYTER_TOKEN" in content
+    assert "S3_ENDPOINT_URL" in content
+    assert "./notebooks:/home/jovyan/work/notebooks" in content
+
+
+def test_env_example_has_jupyter_vars() -> None:
+    content = (REPO_ROOT / ".env.example").read_text(encoding="utf-8")
+    for key in [
+        "JUPYTER_TOKEN=",
+        "JUPYTER_PORT=",
+        "JUPYTER_MEM_LIMIT=",
+        "JUPYTER_CPU_LIMIT=",
+    ]:
+        assert key in content, f"Missing {key} in .env.example"

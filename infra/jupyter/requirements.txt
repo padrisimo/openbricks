@@ -1,0 +1,6 @@
+jupyterlab==4.3.6
+duckdb==1.2.1
+deltalake==0.25.5
+boto3==1.37.13
+s3fs==2025.3.0
+ipykernel==6.29.5
