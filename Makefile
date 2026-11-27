@@ -1,8 +1,9 @@
-.PHONY: up down logs lint test validate delta-smoke
+.PHONY: up down logs lint test validate delta-smoke ingest-postgres
 
 PROFILE ?= core
 SERVICE ?= minio
 COMPOSE := docker compose --profile $(PROFILE)
+SOURCE_COMPOSE := docker compose --profile core --profile source
 PYTHON ?= $(shell command -v python3.11 2>/dev/null || command -v python3)
 VENV := .venv
 VENV_BIN := $(VENV)/bin
@@ -36,3 +37,7 @@ validate: $(VENV)/.installed-dev
 delta-smoke:
 	$(COMPOSE) up -d
 	$(COMPOSE) exec -T jupyterlab python /home/jovyan/work/pipelines/delta_smoke.py
+
+ingest-postgres:
+	$(SOURCE_COMPOSE) up -d --wait
+	$(SOURCE_COMPOSE) exec -T jupyterlab python /home/jovyan/work/pipelines/bronze/postgres_ingest.py

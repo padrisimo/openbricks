@@ -49,6 +49,13 @@ services:
       AWS_ENDPOINT_URL: http://minio:9000
       S3_ENDPOINT_URL: http://minio:9000
       MINIO_BUCKET: ${MINIO_BUCKET:-openbricks}
+      POSTGRES_SOURCE_HOST: postgres-source
+      POSTGRES_SOURCE_PORT: "5432"
+      POSTGRES_SOURCE_DB: ${POSTGRES_SOURCE_DB:-openbricks_source}
+      POSTGRES_SOURCE_USER: ${POSTGRES_SOURCE_USER:-openbricks_ro}
+      POSTGRES_SOURCE_PASSWORD: ${POSTGRES_SOURCE_PASSWORD:?POSTGRES_SOURCE_PASSWORD is required}
+      POSTGRES_SOURCE_TABLE: ${POSTGRES_SOURCE_TABLE:-orders}
+      BRONZE_BASE_URI: ${BRONZE_BASE_URI:-s3://openbricks/bronze}
     ports:
       - "${JUPYTER_PORT:-8888}:8888"
     volumes:
@@ -63,6 +70,33 @@ services:
           memory: ${JUPYTER_MEM_LIMIT:-4g}
     restart: unless-stopped
 
+  postgres-source:
+    image: ${POSTGRES_SOURCE_IMAGE:-postgres:16.16-alpine3.24}
+    container_name: openbricks-postgres-source
+    profiles: ["source"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_SOURCE_ADMIN_USER:-openbricks_source_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_SOURCE_ADMIN_PASSWORD:?POSTGRES_SOURCE_ADMIN_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_SOURCE_DB:-openbricks_source}
+      POSTGRES_RO_PASSWORD: ${POSTGRES_SOURCE_PASSWORD:?POSTGRES_SOURCE_PASSWORD is required}
+    volumes:
+      - postgres_source_data:/var/lib/postgresql/data
+      - ./infra/postgres-source/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - openbricks_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "${POSTGRES_SOURCE_CPU_LIMIT:-0.5}"
+          memory: ${POSTGRES_SOURCE_MEM_LIMIT:-512m}
+    restart: unless-stopped
+
 networks:
   openbricks_net:
     name: ${OPENBRICKS_NETWORK:-openbricks_net}
@@ -71,3 +105,5 @@ networks:
 volumes:
   minio_data:
     name: openbricks_minio_data
+  postgres_source_data:
+    name: openbricks_postgres_source_data

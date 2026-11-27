@@ -3,4 +3,5 @@ duckdb==1.2.1
 deltalake==0.25.5
 pyarrow==21.0.0
 boto3==1.37.13
+psycopg[binary]==3.2.6
 ipykernel==6.29.5

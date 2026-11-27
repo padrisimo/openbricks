@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<EOSQL
+CREATE ROLE openbricks_ro LOGIN PASSWORD '${POSTGRES_RO_PASSWORD}';
+GRANT CONNECT ON DATABASE ${POSTGRES_DB} TO openbricks_ro;
+GRANT USAGE ON SCHEMA public TO openbricks_ro;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO openbricks_ro;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO openbricks_ro;
+EOSQL
