@@ -1,5 +1,6 @@
 jupyterlab==4.3.6
 duckdb==1.2.1
 deltalake==0.25.5
+pyarrow==21.0.0
 boto3==1.37.13
 ipykernel==6.29.5

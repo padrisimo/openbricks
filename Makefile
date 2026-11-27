@@ -1,4 +1,4 @@
-.PHONY: up down logs lint test validate
+.PHONY: up down logs lint test validate delta-smoke
 
 PROFILE ?= core
 SERVICE ?= minio
@@ -19,7 +19,7 @@ logs:
 $(VENV)/.installed-dev: pyproject.toml
 	$(PYTHON) -m venv $(VENV)
 	$(VENV_BIN)/pip install --upgrade pip >/dev/null
-	$(VENV_BIN)/pip install pytest==8.3.5 ruff==0.11.7 sqlfluff==3.4.0 duckdb==1.2.1 >/dev/null
+	$(VENV_BIN)/pip install pytest==8.3.5 ruff==0.11.7 sqlfluff==3.4.0 duckdb==1.2.1 deltalake==0.25.5 pyarrow==21.0.0 >/dev/null
 	touch $(VENV)/.installed-dev
 
 lint: $(VENV)/.installed-dev
@@ -32,3 +32,7 @@ test: $(VENV)/.installed-dev
 
 validate: $(VENV)/.installed-dev
 	$(VENV_BIN)/python scripts/validate_sql.py
+
+delta-smoke:
+	$(COMPOSE) up -d
+	$(COMPOSE) exec -T jupyterlab python /home/jovyan/work/pipelines/delta_smoke.py

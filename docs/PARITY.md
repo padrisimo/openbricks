@@ -32,7 +32,7 @@ Para cada fila:
 |---|---|---|---|---|---|
 | 1 | Workspace / notebooks | JupyterLab | 0 | hecho | JupyterLab 4.3.6 sobre Python 3.11, DuckDB/deltalake/boto3; smoke DuckDB+S3 verificado |
 | 2 | Almacenamiento (DBFS / Volumes) | MinIO (S3) | 0 | hecho | `bitnamilegacy/minio:2024.10.13-debian-12-r0`, bucket `openbricks` vía `MINIO_DEFAULT_BUCKETS`, runtime verificado (up/health/put-get-delete/restart/down+volumen) |
-| 3 | Tablas Delta | delta-rs (`deltalake`) + delta-spark | 1 | pendiente | `MERGE`, time travel, esquema |
+| 3 | Tablas Delta | delta-rs (`deltalake`) + delta-spark | 1 | hecho | `deltalake` + DuckDB `delta_scan`; append/MERGE/time travel/esquema verificados en MinIO; smoke idempotente |
 | 4 | Ingesta desde fuentes (Auto Loader / conectores) | Script incremental desde réplica de Postgres; luego Debezium + dlt | 1 y 3 | pendiente | Empezar por marca de agua |
 | 5 | SQL ligero / SQL Warehouse | DuckDB; Trino o Spark Thrift si hace falta endpoint multiusuario | 1 y 3 | pendiente | Decidir endpoint con ADR |
 | 6 | Catálogo y gobierno (Unity Catalog) | Unity Catalog OSS, Polaris o Nessie | 2 | pendiente | ADR obligatorio |

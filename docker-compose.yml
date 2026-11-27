@@ -53,6 +53,7 @@ services:
       - "${JUPYTER_PORT:-8888}:8888"
     volumes:
       - ./notebooks:/home/jovyan/work/notebooks
+      - ./pipelines:/home/jovyan/work/pipelines:ro
     networks:
       - openbricks_net
     deploy:

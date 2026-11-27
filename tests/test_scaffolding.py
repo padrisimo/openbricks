@@ -11,9 +11,11 @@ def test_required_paths_exist() -> None:
         REPO_ROOT / "docs" / "PARITY.md",
         REPO_ROOT / "docs" / "features" / "001-jupyterlab-workspace.md",
         REPO_ROOT / "docs" / "features" / "002-minio-storage.md",
+        REPO_ROOT / "docs" / "features" / "003-delta-tables.md",
         REPO_ROOT / "docs" / "adr" / "0001-minio-image-source.md",
         REPO_ROOT / "docs" / "adr" / "0002-jupyterlab-image.md",
         REPO_ROOT / "docs" / "adr" / "0003-python-runtime.md",
+        REPO_ROOT / "docs" / "adr" / "0004-delta-write-engine.md",
         REPO_ROOT / "docker-compose.yml",
         REPO_ROOT / "Makefile",
         REPO_ROOT / ".env.example",
@@ -21,6 +23,7 @@ def test_required_paths_exist() -> None:
         REPO_ROOT / "infra" / "jupyter" / "Dockerfile",
         REPO_ROOT / "infra" / "jupyter" / "requirements.txt",
         REPO_ROOT / "scripts" / "validate_sql.py",
+        REPO_ROOT / "pipelines" / "delta_smoke.py",
     ]
     missing = [str(path.relative_to(REPO_ROOT)) for path in required if not path.exists()]
     assert not missing, f"Missing required paths: {missing}"
