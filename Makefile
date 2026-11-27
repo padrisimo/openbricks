@@ -12,7 +12,7 @@ up:
 	$(COMPOSE) up -d
 
 down:
-	docker compose down
+	docker compose --profile "*" down
 
 logs:
 	docker compose --profile $(PROFILE) logs -f $(SERVICE)
