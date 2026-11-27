@@ -14,7 +14,7 @@ Fuentes públicas consultadas:
 - **Salidas:** ejecución interactiva, resultados en notebook, artefactos guardados en `notebooks/` (montado) y acceso a objetos S3 en MinIO.
 - **Interfaz (SQL / API / CLI):**
   - UI web JupyterLab en puerto configurable.
-  - Kernel Python con `duckdb`, `deltalake`, `boto3`, `s3fs`.
+  - Kernel Python con `duckdb`, `deltalake`, `boto3`.
   - Acceso a MinIO por endpoint interno `http://minio:9000` desde `openbricks_net`.
 - **Comportamientos relevantes:**
   - DuckDB como motor por defecto para consultas; Spark no se incluye en esta fila.
@@ -30,14 +30,14 @@ Fuentes públicas consultadas:
 
 ## Criterios de aceptación
 
-- [ ] `docker compose --profile core up -d` levanta `jupyterlab` junto a MinIO.
-- [ ] JupyterLab responde en `${JUPYTER_PORT:-8888}` con autenticación por token/password de `.env`.
-- [ ] Kernel Python puede ejecutar `import duckdb; duckdb.sql("SELECT 1").fetchall()`.
-- [ ] Kernel Python puede configurar acceso S3 a MinIO usando endpoint interno y credenciales de entorno.
-- [ ] `notebooks/` está montado para persistir notebooks en el repo/workspace.
-- [ ] Contenedor tiene `deploy.resources.limits` CPU/RAM parametrizados.
-- [ ] `make lint` y `make test` pasan.
-- [ ] `.env.example` documenta variables de Jupyter.
+- [x] `docker compose --profile core up -d` levanta `jupyterlab` junto a MinIO.
+- [x] JupyterLab responde en `${JUPYTER_PORT:-8888}` con autenticación por token/password de `.env`.
+- [x] Kernel Python puede ejecutar `import duckdb; duckdb.sql("SELECT 1").fetchall()`.
+- [x] Kernel Python puede configurar acceso S3 a MinIO usando endpoint interno y credenciales de entorno.
+- [x] `notebooks/` está montado para persistir notebooks en el repo/workspace.
+- [x] Contenedor tiene `deploy.resources.limits` CPU/RAM parametrizados.
+- [x] `make lint` y `make test` pasan.
+- [x] `.env.example` documenta variables de Jupyter.
 
 ## Impacto en recursos
 
