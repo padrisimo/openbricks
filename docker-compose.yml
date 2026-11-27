@@ -1,0 +1,41 @@
+name: openbricks
+
+services:
+  minio:
+    image: ${MINIO_IMAGE:-bitnamilegacy/minio:2024.10.13-debian-12-r0}
+    container_name: openbricks-minio
+    profiles: ["core"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required}
+      MINIO_DEFAULT_BUCKETS: ${MINIO_BUCKET:-openbricks}
+      MINIO_API_PORT_NUMBER: "9000"
+      MINIO_CONSOLE_PORT_NUMBER: "9001"
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/bitnami/minio/data
+    networks:
+      - openbricks_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "${MINIO_CPU_LIMIT:-1.0}"
+          memory: ${MINIO_MEM_LIMIT:-1g}
+    restart: unless-stopped
+
+networks:
+  openbricks_net:
+    name: ${OPENBRICKS_NETWORK:-openbricks_net}
+    driver: bridge
+
+volumes:
+  minio_data:
+    name: openbricks_minio_data
