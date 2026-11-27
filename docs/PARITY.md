@@ -30,7 +30,7 @@ Para cada fila:
 
 | # | Capacidad en Databricks | Equivalente abierto | Fase | Estado | Notas |
 |---|---|---|---|---|---|
-| 1 | Workspace / notebooks | JupyterLab | 0 | pendiente | Conectado a DuckDB; Spark cuando exista |
+| 1 | Workspace / notebooks | JupyterLab | 0 | en curso | Conectado a DuckDB; Spark cuando exista; ficha `docs/features/001-jupyterlab-workspace.md` |
 | 2 | Almacenamiento (DBFS / Volumes) | MinIO (S3) | 0 | hecho | `bitnamilegacy/minio:2024.10.13-debian-12-r0`, bucket `openbricks` vía `MINIO_DEFAULT_BUCKETS`, runtime verificado (up/health/bucket/restart/down+volumen) |
 | 3 | Tablas Delta | delta-rs (`deltalake`) + delta-spark | 1 | pendiente | `MERGE`, time travel, esquema |
 | 4 | Ingesta desde fuentes (Auto Loader / conectores) | Script incremental desde réplica de Postgres; luego Debezium + dlt | 1 y 3 | pendiente | Empezar por marca de agua |
