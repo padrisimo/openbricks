@@ -11,12 +11,16 @@ def test_required_paths_exist() -> None:
         REPO_ROOT / "docs" / "PARITY.md",
         REPO_ROOT / "docs" / "features" / "001-jupyterlab-workspace.md",
         REPO_ROOT / "docs" / "features" / "002-minio-storage.md",
+        REPO_ROOT / "docs" / "adr" / "0001-minio-image-source.md",
+        REPO_ROOT / "docs" / "adr" / "0002-jupyterlab-image.md",
+        REPO_ROOT / "docs" / "adr" / "0003-python-runtime.md",
         REPO_ROOT / "docker-compose.yml",
         REPO_ROOT / "Makefile",
         REPO_ROOT / ".env.example",
         REPO_ROOT / ".gitignore",
         REPO_ROOT / "infra" / "jupyter" / "Dockerfile",
         REPO_ROOT / "infra" / "jupyter" / "requirements.txt",
+        REPO_ROOT / "scripts" / "validate_sql.py",
     ]
     missing = [str(path.relative_to(REPO_ROOT)) for path in required if not path.exists()]
     assert not missing, f"Missing required paths: {missing}"
@@ -53,6 +57,8 @@ def test_compose_has_jupyterlab_service() -> None:
     assert "JUPYTER_TOKEN" in content
     assert "S3_ENDPOINT_URL" in content
     assert "./notebooks:/home/jovyan/work/notebooks" in content
+    assert "JUPYTER_CPU_LIMIT" in content
+    assert "JUPYTER_MEM_LIMIT" in content
 
 
 def test_env_example_has_jupyter_vars() -> None:

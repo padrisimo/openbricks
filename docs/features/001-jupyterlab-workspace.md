@@ -24,8 +24,9 @@ Fuentes públicas consultadas:
 
 ## Decisión
 
-- **Elegido:** JupyterLab sobre imagen base Python fijada, con dependencias Python fijadas en `infra/jupyter/requirements.txt`. Se construye imagen local `openbricks-jupyter` para control de versiones y paquetes.
+- **Elegido:** JupyterLab sobre imagen base Python fijada, con dependencias Python fijadas en `infra/jupyter/requirements.txt`. Se construye imagen local `openbricks-jupyter` para control de versiones y paquetes. Ver `docs/adr/0002-jupyterlab-image.md`.
 - **Alternativas descartadas:** imágenes `jupyter/*-notebook` preconstruidas (convenientes, pero añaden peso y menor control sobre versiones exactas de duckdb/deltalake); VS Code server (no es notebook-first). Se puede reevaluar con ADR si hace falta.
+- **Python:** runtime 3.11.11 (ver `docs/adr/0003-python-runtime.md`).
 - **Spark:** fuera de alcance; se añadirá cuando exista perfil/servicio Spark (fila 13/Fase 4).
 
 ## Criterios de aceptación
